@@ -1,0 +1,22 @@
+run_id=multi_2cpu_20users_rep1
+deployment=multi
+resource_size=2cpu
+users=20
+repetition=1
+workload=read-only-v2
+warmup=2m
+duration=5m
+think_time=1-3s
+start_utc=2026-12-08T05:53:01Z
+end_utc=2026-12-08T06:00:17Z
+measure_first_sample=2026-12-08T05:55:07.467023613Z
+measure_last_sample=2026-12-08T06:00:07.39837103Z
+measure_requests=2660
+git_commit=e95b40a
+script_sha256=4ea0e78ecacaf5ae154edd2dce37cfeee5d72c47bca7dd60366009c4f5e0f719
+k6_version=k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)
+load_host=seng533-load
+base_url=http://10.1.6.151
+post_ids=10004,10003,10002,10001,10000,7509,7508,7507,7506,7505,5009,5008,5007,5006,5005,2509,2508,2507,2506,2505,14,13,12,11,10
+k6_exit_code=0
+notes=multi; replicas=2 (seng533-wordpress1 :8081, seng533-wordpress2 :8082); each cpus=1 mem=1.5GiB; swap not capped (no kernel swap limit support); host 2 vCPU 3.9GiB 4GiB swap; via LB 10.1.6.151 equal weights
