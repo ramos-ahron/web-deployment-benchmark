@@ -41,3 +41,23 @@ b+=box(648,80,112,52,'Replica 1',['port 8081'],ACC,'#f6ece8')+box(776,80,112,52,
 b+=box(648,140,240,44,'Docker 20.10',[],MUTED,'none',' stroke-dasharray="4,3"')
 (out/'deployments.svg').write_text(svg('deployments',920,268,'The three deployments',
  'The same WordPress site served natively, from one container with 2 CPUs, or from two containers with 1 CPU each, on the same web VM.',b),encoding='utf-8')
+
+# headline chart, from the per-run results
+import csv, statistics as st
+runs=list(csv.DictReader(open('report/final/data/runs.csv')))
+names={'native':'Native','docker':'One container','multi':'Two containers'}
+p95={d:st.median(float(r['p95_ms']) for r in runs if r['deployment']==d and r['users']=='25') for d in names}
+disturbed={'multi_2cpu_50users_rep1','multi_2cpu_15users_rep1','multi_2cpu_10users_rep2'}
+cpu={d:st.mean(2*float(r['web_cpu_mean'])/100/float(r['ok_rps']) for r in runs
+               if r['deployment']==d and int(r['users'])<=25 and r['run_id'] not in disturbed) for d in names}
+b=''
+for x0,head,vals,fmt in ((12,'p95 response time at 25 users',p95,lambda v:f'{v:.0f} ms'),
+                         (468,'Web CPU time per request',cpu,lambda v:f'{v:.3f} s')):
+    b+=t(x0,32,head,15,w=600,a='start')+t(x0,52,'lower is better',11,MUTED,MONO,a='start')
+    for i,(d,n) in enumerate(names.items()):
+        y=72+i*44; wid=round(232*vals[d]/max(vals.values()))
+        b+=t(x0+112,y+19,n,13,a='end')
+        b+=f'<rect x="{x0+124}" y="{y}" width="{wid}" height="28" rx="3" fill="{ACC if d=="native" else "#8d95ab"}"/>'
+        b+=t(x0+132+wid,y+19,fmt(vals[d]),12,font=MONO,a='start')
+(out/'headline.svg').write_text(svg('headline',920,208,'Native is fastest and cheapest per request',
+ f"p95 at 25 users: native {p95['native']:.0f} ms, one container {p95['docker']:.0f} ms, two containers {p95['multi']:.0f} ms.",b),encoding='utf-8')
