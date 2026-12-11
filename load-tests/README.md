@@ -1,7 +1,8 @@
 # load-tests
 
 k6 workload and run procedure for the WordPress comparison.
-Written by Ahron.
+The results of the 45 final runs are summarised in the [main README](../README.md).
+`startup_time.sh` times how long each deployment takes to answer after a start; it has not been run on the web VM.
 
 ## What a run does
 
@@ -56,25 +57,10 @@ The pilot's script is commit `995a15e`.
 | NOTES | empty | free text saved in `metadata.txt`, for example container limits |
 | VUS | 1 | users, only for plain `k6 run`; the wrapper sets it |
 
-## Setup on the load VM (once)
+## Setup on the load VM
 
-Connect the Cybera VPN, then from your laptop:
-
-```
-ssh -i ~/cloud.key ubuntu@10.1.3.86
-```
-
-Update the clone:
-
-```
-cd ~/web-deployment-benchmark
-git stash push --include-untracked -m pilot-results
-git pull --ff-only
-```
-
-The stash is needed only the first time.
-The pilot results are untracked on the VM and would block the pull.
-The 18 pilot folders in the repository matched the VM copies (summary, metadata and raw files) when checked on December 7.
+Connect the Cybera VPN, log in to the load VM with your own key, and clone or update this repository.
+The final runs sent all traffic to the load balancer at `http://10.1.6.151`.
 
 ## Smoke test
 
@@ -82,7 +68,7 @@ Run on the load VM from the repo root.
 It uses 1 user for 30 seconds with no warm-up and never writes.
 
 ```
-BASE_URL=http://10.1.3.45 bash load-tests/run_test.sh smoke
+BASE_URL=http://10.1.6.151 bash load-tests/run_test.sh smoke
 ```
 
 Output goes to `load-tests/smoke-output/`, which Git ignores and `analysis/` does not read.
@@ -96,7 +82,7 @@ Start it inside `tmux` so a dropped VPN connection does not kill it.
 
 ```
 tmux new -s k6
-BASE_URL=http://10.1.3.45 NOTES="native apache" bash load-tests/run_test.sh native 2cpu 10 1
+BASE_URL=http://10.1.6.151 NOTES="native apache" bash load-tests/run_test.sh native 2cpu 10 1
 ```
 
 This saves `results/native_2cpu_10users_rep1/` after about 7 minutes.
@@ -121,7 +107,7 @@ To repeat a failed run, first move its folder out of `results/` (for example to 
 | `raw.json.gz` | every data point with its tags |
 | `k6.log` | console output, ignored by Git |
 
-## Monitoring (with Aaron)
+## Monitoring
 
 The samplers run continuously on each VM and do not need the run ID while sampling.
 `monitoring/split_continuous.py` later cuts their files into `results/<run_id>/<run_id>_<role>.csv` using `run_id`, `start_utc` and `end_utc` from `metadata.txt`.
@@ -144,22 +130,14 @@ python analysis/analyze.py results load-tests/run_matrix_final.csv
 
 ## Load balancer target
 
-Set `BASE_URL` to the balancer's address.
 The balancer must send the site's own host name to WordPress, or WordPress redirects and the test stops during setup.
-For Nginx on a separate address:
-
-```
-proxy_set_header Host 10.1.3.45;
-```
-
-Use the host in WordPress's configured site URL if that changes.
-This was checked with a small stand-in proxy, not with Nginx.
 
 ## Run matrix
 
-`run_matrix_final.csv` is a **proposal that the team has not agreed yet**: native, docker and multi at `2cpu`, with 10, 15, 20, 25 and 50 users, 3 repetitions, 45 runs, about 5.2 hours of load plus switching time.
+`run_matrix_final.csv` is the schedule we ran: native, docker and multi at `2cpu`, with 10, 15, 20, 25 and 50 users and 3 repetitions, 45 runs.
 Within each repetition the order is shuffled with seed 533.
-To change it, edit the lists at the top of `make_matrix.py` and run:
+The deployments ran in three consecutive blocks: native, docker, then multi.
+To change the matrix, edit the lists at the top of `make_matrix.py` and run:
 
 ```
 python load-tests/make_matrix.py
@@ -174,6 +152,6 @@ Add `resource_size` to its grouping before running more than one size, or the si
 
 Leave `WRITES` off for now.
 The write path has not been run with version 2.
-No dataset restore procedure has been tested.
+No restore step between runs has been set up or tested.
 All users post from one IP address with one email, so WordPress's comment flood protection would likely reject many comments.
 It also replaces 10% of iterations, which is under 3% of requests, so it is not a 90/10 request mix.

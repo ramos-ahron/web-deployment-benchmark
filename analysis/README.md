@@ -1,12 +1,14 @@
 # analysis
 
-Owner: Aaron
+`analyze.py` turns the run folders in `results/` into per-run summaries, figures and tables.
+Run it from the repository root, with pandas, NumPy and Matplotlib installed:
 
-Scripts that read files from `results/` and produce:
+```
+python analysis/analyze.py results load-tests/run_matrix_final.csv
+```
 
-- p95 response time against concurrent users.
-- Successful requests per second against concurrent users.
-- Web host CPU utilization against concurrent users.
-- A table of error rate and memory usage.
+Output goes to `analysis/output/`.
+It counts only requests tagged `phase=measure` and matches monitoring samples to the same time window.
 
-Figures show variation between repetitions and separate HTTP failures from failed application checks. Output figures go to `report/figures/`.
+The output for the 45 final runs is saved as [`report/final/data/runs.csv`](../report/final/data/runs.csv).
+The report's statistics and charts come from [`report/final/make_assets.py`](../report/final/make_assets.py).

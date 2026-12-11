@@ -1,7 +1,20 @@
 # monitoring
 
-Owner: Aaron
+Samplers that record CPU and memory about once per second on the load generator, web and database VMs.
+The load balancer was not sampled.
 
-Scripts that collect CPU and memory usage at about one-second intervals on the web VM, database VM, and load generator VM. Container statistics are collected as extra information.
+| File | Purpose |
+|---|---|
+| `sampler.sh` | start, check or stop the samplers on the VM you are logged into |
+| `collect.sh` | whole-VM CPU and memory from `/proc` |
+| `collect_docker.sh` | per-container `docker stats`, coarser than the VM sampler |
+| `split_continuous.py` | cut the continuous files into per-run files using each run's start and end times |
+| `check_clocks.sh` | compare VM clocks |
 
-The whole-web-VM measurements are the main source for the native vs Docker resource comparison. Timestamps must line up with the measured portion of each k6 run, and output files use the run ID.
+```
+bash monitoring/sampler.sh start web docker
+bash monitoring/sampler.sh stop web
+```
+
+CPU percentages cover the whole VM, so 100% means both vCPUs, and they include steal time.
+`docker stats` reports 100% per core.

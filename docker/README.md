@@ -1,16 +1,15 @@
 # docker
 
-Owner: Adrian
+The single-container deployment: Apache and PHP 7.2 on Ubuntu 18.04, connected to the separate MariaDB VM.
 
-WordPress in a single container, connected to the separate MariaDB VM.
+- `Dockerfile`: the image, with the same Apache and PHP packages as the native install.
+- `docker-compose.yml`: one container on port 80, limited to 2 CPUs and 3 GiB, with the WordPress files bind mounted from `./site`.
+- `.env.example`: documents the database settings. Compose does not read it, the private `site/wp-config.php` holds them.
 
-Planned contents:
+The two-container deployment used the same image with 1 CPU and 1.5 GiB per replica, on ports 8081 and 8082.
+Its compose file is not committed.
 
-- Docker or compose configuration with a pinned image tag.
-- `.env.example` with placeholder database settings. The real `.env` is ignored by Git.
-- Explicit CPU and memory limits, matching the agreed resource budget.
-- PHP, web server, worker, and caching settings matched to the native deployment, with any differences listed.
-- Instructions for starting, stopping, and checking the deployment.
-- Steps for switching between native and Docker.
+The web VM's kernel does not support swap limits, so the configured swap cap was not enforced.
 
-Do not run a second database inside this deployment.
+[DEPLOYMENT.md](DEPLOYMENT.md) has the switching steps.
+It was written for the midterm, so its addresses, comment count and notes about a missing proxy are out of date.

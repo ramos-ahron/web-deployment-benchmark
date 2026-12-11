@@ -1,6 +1,6 @@
 # Final report
 
-`report.pdf` is the compiled paper; `report.tex` is its editable source. The course limit is **12 pages**, including all sections. The project guidelines are the requirements; the two supplied past reports were used as examples of presentation, not as evidence for this experiment.
+`report.pdf` is the compiled paper; `report.tex` is its editable source. It is 6 pages.
 
 ## Rebuild and verify
 
@@ -34,5 +34,3 @@ The asset script validates all 45 unique deployment/load/repetition cells, the r
 - Verify the final runtime software/theme configuration against Adrian's and Aaron's retained outputs; older `infra/` and `nginx/` documentation describes the midterm and is not a final deployment manifest.
 - Preserve and, where feasible, commit the final sanitized Nginx configuration, two-replica Compose file, and source monitoring/log files used to derive the report's monitoring summaries. Do not commit passwords, private keys, `wp-config.php`, or database backups.
 - `load-tests/startup_time.sh` exists, but no startup measurements were supplied with this report revision. The paper correctly marks startup time and vertical-versus-horizontal scaling as unanswered. Add results only if actual repeatable measurements become available.
-
-The revised paper includes the required opening repository link, abstract, introduction/research questions, related work, methodology, statistical results, conclusions/future work, individual contributions and references. It distinguishes the highest tested passing load (25 users) from an unmeasured exact capacity threshold, and unexplained VM CPU activity from an identified interfering process.

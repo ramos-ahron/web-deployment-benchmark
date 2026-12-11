@@ -1,22 +1,21 @@
 # infra
 
-Owner: Nathan
+The final testbed had four VMs of 2 vCPUs each.
 
-Records the VMs and how they connect.
+| Role | RAM / disk | Software |
+|---|---|---|
+| Load generator | 2 GB / 20 GB | k6 2.3.0 |
+| Load balancer | 2 GB / 20 GB | Nginx 1.14.0 |
+| Web | 4 GB / 40 GB | Apache 2.4.29, PHP 7.2.24 |
+| Database | 2 GB / 20 GB | MariaDB 10.1.48 |
 
-Planned contents:
+All run Ubuntu 18.04.5.
+The web VM and load balancer were added after the midterm in a second project quota.
 
-- `vm-inventory.md`: role, flavor, vCPUs, RAM, disk, OS, and software versions for each VM.
-- Notes on SSH access: who has access to which machine. Public keys only, never private keys.
-- Results of the connectivity checks between VMs.
-- MariaDB setup steps, including how the WordPress database and user were created. Do not include the password.
+These notes record the earlier midterm setup and its addresses:
 
-Aaron and the report depend on `vm-inventory.md`, so keep it current.
+- [VM inventory](vm-inventory.md)
+- [Backup inventory and recovery](backups.md)
+- [Deployment handoff](handoff.md)
 
-## Infrastructure documentation
-
-- [VM inventory and verified configuration](vm-inventory.md)
-- [Backup inventory and recovery status](backups.md)
-- [Team handoff and comparison requirements](handoff.md)
-
-Credentials, SSH private keys, application archives, and database dumps must remain outside this repository.
+Credentials, private keys, application archives and database dumps stay outside this repository.

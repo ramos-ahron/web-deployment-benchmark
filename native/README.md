@@ -1,32 +1,20 @@
 # native
 
-Owner: Nathan
+WordPress installed directly on the web VM with Apache and mod_php.
+This was the fastest of the three deployments.
 
-Native WordPress on the web VM, plus the test dataset.
-
-Planned contents:
-
-- Installation steps for the web server, PHP, and WordPress, using the versions listed in `infra/vm-inventory.md`.
-- A `wp-config.example.php` with placeholder values. The real `wp-config.php` is ignored by Git.
-- How the test dataset was created, and the actual post and comment counts. The proposal targets 10,000 posts and 50,000 comments.
-- How to restore the baseline database backup and WordPress files.
-- How to start and stop the native deployment.
-- A list of testable pages for the load tests.
-
-The baseline backup stays on the VMs. Record its path here.
-
-## Native WordPress baseline
+The final dataset holds 10,000 published posts and 50,000 comments (49,999 approved, 1 pending), 4 to 6 on every post.
+The site uses Twenty Twenty-Four with no active plugins.
 
 - [Installation and configuration](setup.md)
-- [Dataset composition and regeneration](dataset.md)
+- [Dataset composition](dataset.md), written before the comments were added
 - [Environment inventory](../infra/vm-inventory.md)
 
-Run these commands from the repository root on the indicated VM:
-
-| Command | VM | Purpose |
+| Command | Run on | Purpose |
 |---|---|---|
-| `bash native/verify-web.sh` | seng533-web | Inspect the native baseline |
-| `bash native/check-from-load.sh` | seng533-load | Check HTTP connectivity |
-| `bash native/seed-posts.sh` | seng533-web | Populate a fresh one-post installation |
+| `bash native/verify-web.sh` | web VM | inspect the native install |
+| `bash native/check-from-load.sh` | load VM | check HTTP connectivity |
+| `bash native/seed-posts.sh` | web VM | seed a fresh one-post install |
 
-The existing site already contains 10,000 published posts. Do not regenerate it. The helper scripts were assembled after manual setup, syntax-checked, and have not been executed on RAC.
+Do not seed the existing site again.
+The helper scripts were written after the manual setup and syntax-checked only.
