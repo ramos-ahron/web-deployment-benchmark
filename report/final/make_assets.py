@@ -29,7 +29,12 @@ LEVELS = [10, 15, 20, 25, 50]
 DISTURBED = ["multi_2cpu_50users_rep1", "multi_2cpu_15users_rep1", "multi_2cpu_10users_rep2"]
 
 runs = pd.read_csv(HERE / "data" / "runs.csv")
-assert len(runs) == 45 and (runs.http_fail_pct == 0).all() and (runs.app_fail_pct == 0).all()
+expected = {(d, u, r) for d in DEPS for u in LEVELS for r in (1, 2, 3)}
+assert len(runs) == 45 and runs.run_id.is_unique
+assert set(zip(runs.deployment, runs.users, runs.rep)) == expected
+assert (runs.resource_size == "2cpu").all() and (runs.workload == "read-only-v2").all()
+assert (runs.k6_exit == 0).all()
+assert (runs.http_fail_pct == 0).all() and (runs.app_fail_pct == 0).all()
 
 # runs.csv must agree with the raw k6 data in the repository
 for r in runs.itertuples():
@@ -37,7 +42,10 @@ for r in runs.itertuples():
         d = [p["data"]["value"] for p in map(json.loads, f)
              if p["type"] == "Point" and p["metric"] == "http_req_duration" and p["data"]["tags"].get("phase") == "measure"]
     assert len(d) == r.requests, r.run_id
-    assert abs(np.percentile(d, 95) - r.p95_ms) < 0.01 * r.p95_ms, r.run_id
+    for observed, saved in ((np.mean(d), r.mean_ms), (np.median(d), r.median_ms),
+                            (np.percentile(d, 95), r.p95_ms), (np.percentile(d, 99), r.p99_ms)):
+        assert np.isclose(observed, saved, rtol=1e-8, atol=1e-6), r.run_id
+    assert np.isclose(len(d) / 300, r.ok_rps), r.run_id
 
 
 def cell(df, dep, users, col):
@@ -75,7 +83,7 @@ def latency(dep, u):
 
 
 write_rows("latency", "rlrrrrrrrr",
-           r"Users & Deploy. & Mean & Median & p95 mean & p95 median & p95 SD & p95 min--max & p95 95\% CI & p99",
+           r"Users & Deploy. & Mean & Median & p95 mean & p95 median & p95 SD & p95 min--max & p95 CI half-width & p99",
            latency)
 
 
@@ -85,7 +93,7 @@ def resources(dep, u):
             f"{m('db_cpu_mean'):.1f}", f"{m('load_cpu_mean'):.1f}"]
 
 
-write_rows("resources", "rlrrrrr", r"Users & Deploy. & Req/s & Web CPU \% & Web MB & DB CPU \% & Load CPU \%", resources)
+write_rows("resources", "rlrrrrr", r"Users & Deploy. & Req/s & Web CPU \% & Web MiB & DB CPU \% & Load CPU \%", resources)
 
 
 # ---- two-way ANOVA (type II sums of squares, valid for balanced and unbalanced data) ----
@@ -191,7 +199,7 @@ def line_figure(name, col, ylabel, log=False, ymax=None):
 line_figure("p95", "p95_ms", "p95 (ms, log scale)", log=True)
 line_figure("throughput", "ok_rps", "Requests/s", ymax=18)
 line_figure("webcpu", "web_cpu_mean", "Web VM CPU (%)", ymax=108)
-line_figure("webmem", "web_mem_mean_mb", "Web VM memory used (MB)", ymax=1150)
+line_figure("webmem", "web_mem_mean_mb", "Web VM memory used (MiB)", ymax=1150)
 
 t = pd.read_csv(HERE / "data" / "interference.csv", parse_dates=["utc"])
 fig, ax = plt.subplots(figsize=(3.45, 2.2), layout="constrained")
