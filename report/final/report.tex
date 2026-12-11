@@ -51,7 +51,7 @@ Morabito et al.~\cite{morabito} likewise found containers generally ahead of hyp
 These studies compare isolation technologies mainly with synthetic benchmarks.
 Our question is narrower: on a VM that is already virtualised, what does adding Docker, and then splitting one container into two, cost a real web application?
 
-We generate load with k6~\cite{k6} and limit containers with Docker's CPU and memory controls~\cite{dockerlimits}.
+We generate load with k6 and limit containers with Docker's CPU and memory controls.
 
 \section{System and Deployments}
 \subsection{Testbed}
@@ -333,8 +333,6 @@ The report's \texttt{data/runs.csv} contains the 45 per-run observations, and \t
 \bibitem{soltesz} S. Soltesz, H. P\"otzl, M. E. Fiuczynski, A. Bavier, and L. Peterson, ``Container-based operating system virtualization: a scalable, high-performance alternative to hypervisors,'' in \emph{Proc. EuroSys}, 2007, pp. 275--287, doi: 10.1145/1272996.1273025.
 \bibitem{felter} W. Felter, A. Ferreira, R. Rajamony, and J. Rubio, ``An updated performance comparison of virtual machines and Linux containers,'' in \emph{Proc. IEEE ISPASS}, 2015, pp. 171--172, doi: 10.1109/ISPASS.2015.7095802.
 \bibitem{morabito} R. Morabito, J. Kj\"allman, and M. Komu, ``Hypervisors vs. lightweight virtualization: a performance comparison,'' in \emph{Proc. IEEE IC2E}, 2015, pp. 386--393, doi: 10.1109/IC2E.2015.74.
-\bibitem{k6} Grafana Labs, ``Grafana k6 documentation.'' [Online]. Available: \url{https://grafana.com/docs/k6/latest/}
-\bibitem{dockerlimits} Docker Inc., ``Resource constraints.'' [Online]. Available: \url{https://docs.docker.com/engine/containers/resource_constraints/}
 \end{thebibliography}
 
 \end{document}
