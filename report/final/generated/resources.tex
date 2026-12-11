@@ -1,0 +1,25 @@
+\begin{tabular}{rlrrrrr}
+\toprule
+Users & Deploy. & Req/s & Web CPU \% & Web MB & DB CPU \% & Load CPU \% \\
+\midrule
+10 & Native & 4.63 & 26.9 & 541 & 2.0 & 2.5 \\
+ & Docker & 4.61 & 31.7 & 572 & 2.0 & 2.6 \\
+ & Multi & 4.51 & 47.4 & 771 & 2.0 & 2.5 \\
+\addlinespace[2pt]
+15 & Native & 6.93 & 39.9 & 539 & 2.4 & 3.1 \\
+ & Docker & 6.82 & 45.8 & 576 & 2.4 & 3.1 \\
+ & Multi & 6.56 & 60.3 & 786 & 2.4 & 3.1 \\
+\addlinespace[2pt]
+20 & Native & 9.12 & 52.4 & 539 & 2.8 & 3.6 \\
+ & Docker & 8.96 & 60.0 & 566 & 2.9 & 3.7 \\
+ & Multi & 8.90 & 60.4 & 752 & 2.9 & 3.6 \\
+\addlinespace[2pt]
+25 & Native & 11.20 & 65.3 & 540 & 3.3 & 4.0 \\
+ & Docker & 10.85 & 73.8 & 572 & 3.2 & 4.0 \\
+ & Multi & 10.78 & 74.1 & 744 & 3.3 & 4.1 \\
+\addlinespace[2pt]
+50 & Native & 15.43 & 99.5 & 712 & 6.1 & 5.5 \\
+ & Docker & 13.44 & 99.6 & 783 & 4.6 & 5.2 \\
+ & Multi & 10.92 & 98.7 & 973 & 3.6 & 4.5 \\
+\bottomrule
+\end{tabular}
