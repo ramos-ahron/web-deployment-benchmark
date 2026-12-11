@@ -260,8 +260,7 @@ BASE_URL=http://your-server bash load-tests/run_test.sh native 2cpu 10 1  # one 
 See [load-tests](load-tests/README.md) for every setting.
 
 > [!IMPORTANT]
-> The repository does not include the Nginx configuration, the two-replica compose file, the database dump, or the per-second monitoring files of the 45 final runs.
-> Their monitoring summaries are in [`runs.csv`](report/final/data/runs.csv).
+> The repository does not include the Nginx configuration or the database dump.
 
 ## Repository layout
 
