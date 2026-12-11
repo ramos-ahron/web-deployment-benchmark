@@ -75,7 +75,11 @@ Neither container restarted or was killed for running out of memory.
 Web VM CPU was also much higher in two of these runs than in the other repetitions at the same load: 77% against 32 to 33% at 10 users, and 89% against 45 to 47% at 15 users.
 At 50 users the web VM CPU was near 100% in all three repetitions, so it does not separate the slow run.
 Database VM CPU in the two lighter runs was in line with the other repetitions.
-We have not established the cause, so we kept these runs and did not replace them.
+The web VM monitoring and container statistics, checked afterwards, show that something outside the two containers was using CPU.
+In the idle minute after each of these three runs, the VM still had about 0.9 to 1.1 of its 2 CPUs busy while both containers were idle, compared with about 0.06 after the other multi-container runs.
+The extra use lasted from about 06:10 to 06:34 UTC.
+We did not identify the process.
+We kept all three runs rather than rerunning them, and note where they affect the results.
 
 Other limitations:
 
@@ -97,5 +101,6 @@ No run at 50 users met that target, and mean web VM CPU there was close to 100%.
 | Requests per second at 50 users | 15.4 | 13.4 | 10.9 |
 
 The multi-container means at 50 users are strongly affected by the slow first repetition (p95 12447 ms, against 3931 and 4480 ms).
+The median of the three is 4480 ms, and multi-container is still the slowest deployment at 50 users without the disturbed run.
 
 [Aaron's figures and full analysis go here.]
