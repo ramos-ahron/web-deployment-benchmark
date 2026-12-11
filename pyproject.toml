@@ -1,0 +1,22 @@
+[project]
+name = "web-deployment-benchmark"
+version = "0.1.0"
+description = "Native vs container WordPress benchmark: analysis, figures and tables"
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "scipy>=1.8",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["analysis/tests"]
+pythonpath = ["analysis"]
+markers = ["slow: reads all committed raw results"]

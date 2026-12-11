@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the figures, tables and quoted numbers of the final report.
 
-usage (repo root): python report/final/make_assets.py
+usage (repo root): uv run python report/final/make_assets.py
 Inputs: report/final/data/runs.csv (output of analysis/analyze.py), results/*_2cpu_*/ (raw k6 data),
 report/final/data/interference.csv (5 s CPU samples around the disturbed runs).
 """

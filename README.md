@@ -241,10 +241,10 @@ flowchart LR
 
 ## Reproduce it
 
-To rebuild the tables, charts and paper from the saved data, with Python 3, NumPy, pandas, SciPy, Matplotlib and LaTeX, run:
+To rebuild the tables, charts and paper from the saved data, with [uv](https://docs.astral.sh/uv/) and LaTeX, run:
 
 ```sh
-python report/final/make_assets.py
+uv run python report/final/make_assets.py
 cd report/final
 pdflatex report.tex
 pdflatex report.tex

@@ -126,11 +126,11 @@ bash monitoring/sampler.sh start web
 
 The scripts are committed without the executable bit, and `sampler.sh` starts `collect.sh` directly, so run `chmod +x monitoring/*.sh` first on a fresh clone.
 
-After the last run, use `stop` in place of `start`, copy the CSV files into the repo, and on a machine with pandas:
+After the last run, use `stop` in place of `start`, copy the CSV files into the repo, and on a machine with [uv](https://docs.astral.sh/uv/):
 
 ```
-python monitoring/split_continuous.py web=mon_web_*.csv db=mon_db_*.csv load=mon_load_*.csv
-python analysis/analyze.py results load-tests/run_matrix_final.csv
+uv run python monitoring/split_continuous.py web=mon_web_*.csv db=mon_db_*.csv load=mon_load_*.csv
+uv run python analysis/analyze.py results load-tests/run_matrix_final.csv
 ```
 
 ## Load balancer target
@@ -149,9 +149,6 @@ python load-tests/make_matrix.py
 ```
 
 `run_matrix.csv` is the pilot's 18-run schedule and is kept as a record.
-
-`analyze.py` does not group by resource size yet.
-Add `resource_size` to its grouping before running more than one size, or the sizes are averaged together.
 
 ## Writes are not ready
 

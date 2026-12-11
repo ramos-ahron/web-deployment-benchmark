@@ -4,10 +4,10 @@
 
 ## Rebuild and verify
 
-From the repository root, with Python 3, NumPy, pandas, SciPy (with `stats.tukey_hsd`) and Matplotlib installed:
+From the repository root, with [uv](https://docs.astral.sh/uv/) installed:
 
 ```sh
-python report/final/make_assets.py
+uv run python report/final/make_assets.py
 cd report/final
 pdflatex -interaction=nonstopmode -halt-on-error report.tex
 pdflatex -interaction=nonstopmode -halt-on-error report.tex

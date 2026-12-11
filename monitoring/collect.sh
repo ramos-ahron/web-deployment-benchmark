@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Whole-VM CPU + memory sampler, ~1 s interval. Linux only.
-# Runs on web, db and load-generator VMs (started by monitor_ctl.sh).
+# Runs on web, db and load-generator VMs.
 # usage: collect.sh <out.csv> [interval_seconds=1]      stop with kill/SIGTERM
 OUT=${1:?out.csv}; INT=${2:-1}
 echo "ts_epoch,cpu_pct,mem_used_mb,mem_total_mb,mem_used_pct,load1" > "$OUT"

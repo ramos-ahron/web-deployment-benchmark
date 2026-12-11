@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Cut continuous sampler files into per-run files using each run's metadata.txt times.
-usage (repo root): python monitoring/split_continuous.py web=mon_web_*.csv db=mon_db_*.csv load=mon_load_*.csv
+usage (repo root): uv run python monitoring/split_continuous.py web=mon_web_*.csv db=mon_db_*.csv load=mon_load_*.csv
 (several files per role: comma-separate them, e.g. web=a.csv,b.csv; a shell glob also works if quoted) [--results results] [--pad 5]
 Writes results/<run_id>/<run_id>_<role>.csv (existing files are not overwritten).
 analyze.py later trims to the exact measure phase, so --pad seconds of slack around start_utc/end_utc is fine."""
