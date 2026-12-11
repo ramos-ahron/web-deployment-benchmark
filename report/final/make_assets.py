@@ -159,3 +159,60 @@ rows = [[NAMES[d], str((normal.deployment == d).sum()), f"{per_req[normal.deploy
          f"{per_req[normal.deployment == d].min():.3f}--{per_req[normal.deployment == d].max():.3f}"] for d in DEPS]
 table("cputime", "lrrr", r"Deploy. & Runs & Mean (CPU-s) & Min--max", rows)
 
+
+# ---- figures ----
+plt.rcParams.update({"font.size": 8, "font.family": "serif", "axes.grid": True, "grid.alpha": 0.3,
+                     "legend.frameon": False, "pdf.fonttype": 42})
+
+
+def line_figure(name, col, ylabel, log=False, ymax=None):
+    fig, ax = plt.subplots(figsize=(3.45, 2.3), layout="constrained")
+    for k, dep in enumerate(DEPS):
+        color, marker, ls = STYLE[dep]
+        x = np.array(LEVELS) + (k - 1) * 0.6
+        v = [cell(runs, dep, u, col) for u in LEVELS]
+        med = np.array([np.median(a) for a in v])
+        err = [med - [a.min() for a in v], [a.max() for a in v] - med]
+        ax.errorbar(x, med, yerr=err, color=color, marker=marker, ls=ls, ms=4, lw=1.2, capsize=2, label=NAMES[dep])
+    if log:
+        ax.set_yscale("log")
+        ax.set_yticks([200, 500, 1000, 2000, 5000, 10000], ["200", "500", "1000", "2000", "5000", "10000"])
+        ax.minorticks_off()
+    else:
+        ax.set_ylim(0, ymax)
+    ax.set_xticks(LEVELS)
+    ax.set_xlabel("Concurrent users")
+    ax.set_ylabel(ylabel)
+    ax.legend()
+    fig.savefig(FIG / f"{name}.pdf")
+    plt.close(fig)
+
+
+line_figure("p95", "p95_ms", "p95 (ms, log scale)", log=True)
+line_figure("throughput", "ok_rps", "Requests/s", ymax=18)
+line_figure("webcpu", "web_cpu_mean", "Web VM CPU (%)", ymax=108)
+line_figure("webmem", "web_mem_mean_mb", "Web VM memory used (MB)", ymax=1150)
+
+t = pd.read_csv(HERE / "data" / "interference.csv", parse_dates=["utc"])
+fig, ax = plt.subplots(figsize=(3.45, 2.2), layout="constrained")
+ax.plot(t.utc, t.vm_cores, color="#000000", lw=0.9, label="Whole VM")
+ax.plot(t.utc, t.container_cores, color="#009E73", lw=0.9, ls="--", label="Both containers")
+ax.xaxis.set_major_formatter(matplotlib.dates.DateFormatter("%H:%M"))
+ax.xaxis.set_major_locator(matplotlib.dates.MinuteLocator(byminute=[5, 15, 25, 35]))
+ax.set_xlabel("Time (UTC, 8 December)")
+ax.set_ylabel("CPU cores busy")
+ax.set_ylim(0, 2.6)
+ax.legend(ncol=2, loc="upper left")
+fig.savefig(FIG / "interference.pdf")
+plt.close(fig)
+
+# numbers quoted in the text, printed so they can be checked against report.tex
+print("per-request CPU-s:", per_req.groupby(normal.deployment).mean().round(3).to_dict())
+for col, log in (("p95_ms", True), ("mean_ms", True), ("ok_rps", False), ("web_cpu_mean", False)):
+    print(col, {k: (round(v[2], 1), round(v[3], 4)) for k, v in anova(runs, col, log).items()},
+          "clean", {k: (round(v[2], 1), round(v[3], 4)) for k, v in anova(clean, col, log).items()})
+print((GEN / "tukey.tex").read_text())
+print((GEN / "latency.tex").read_text())
+print((GEN / "resources.tex").read_text())
+print("db p-mean max", runs.db_cpu_mean.max().round(1), "load mean max", runs.load_cpu_mean.max().round(1),
+      "web mem max MB", runs.web_mem_max_mb.max())
