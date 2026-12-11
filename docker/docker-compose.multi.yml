@@ -1,0 +1,26 @@
+version: '2.3'
+
+services:
+  wordpress1:
+    image: seng533-wordpress:local
+    container_name: seng533-wordpress1
+    restart: "no"
+    ports:
+      - "0.0.0.0:8081:80"
+    volumes:
+      - ./site:/var/www/html
+    cpus: 1.0
+    mem_limit: 1536m
+    memswap_limit: 1536m
+
+  wordpress2:
+    image: seng533-wordpress:local
+    container_name: seng533-wordpress2
+    restart: "no"
+    ports:
+      - "0.0.0.0:8082:80"
+    volumes:
+      - ./site:/var/www/html
+    cpus: 1.0
+    mem_limit: 1536m
+    memswap_limit: 1536m
