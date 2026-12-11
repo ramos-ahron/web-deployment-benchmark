@@ -1,5 +1,10 @@
 # Team handoff
 
+> [!NOTE]
+> These are midterm notes.
+> The final testbed used a new web VM, added a load balancer and 50,000 comments, and compared three deployments.
+> For the final setup, see the [main README](../README.md).
+
 ## Nathan: completed
 
 Three RAC VMs; SSH/network troubleshooting; remote MariaDB; Apache/PHP native deployment; WordPress validation; 10,000-post seed; private web/database backups; configuration records. This package supplies documentation and repeatable helper commands, not executed Docker or k6 implementations.

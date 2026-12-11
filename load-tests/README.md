@@ -4,6 +4,11 @@ k6 workload and run procedure for the WordPress comparison.
 The results of the 45 final runs are summarised in the [main README](../README.md).
 `startup_time.sh` times how long each deployment takes to answer after a start; it has not been run on the web VM.
 
+## What we ran
+
+45 read-only runs on December 7 and 8: native, one container and two containers, at 10, 15, 20, 25 and 50 users, 3 repetitions each, 2 minutes of warm-up and 5 minutes measured.
+Every run exited 0 with no failed requests.
+
 ## What a run does
 
 Each virtual user loads the home page, then three posts picked at random from `post_ids.txt`, and waits 1 to 3 seconds after every request.
@@ -49,7 +54,7 @@ The pilot's script is commit `995a15e`.
 
 | Variable | Default | Meaning |
 |---|---|---|
-| BASE_URL | none, required | web VM or load balancer, for example `http://10.1.3.45` |
+| BASE_URL | none, required | web VM or load balancer, for example `http://10.1.6.151` |
 | WARMUP | 2m | warm-up length, as `30s`, `2m` or `1h` |
 | DURATION | 5m | measurement length, same format |
 | POST_IDS | `post_ids.txt` | comma-separated published post IDs |

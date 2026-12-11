@@ -1,5 +1,9 @@
-
 # SENG 533 — Docker WordPress Deployment
+
+> [!NOTE]
+> These are midterm notes.
+> The final dataset has 50,000 comments, an Nginx load balancer sat in front of the web VM, a two-container deployment was added, and addresses changed.
+> For the final setup, see the [main README](../README.md).
 
 ## Overview
 

@@ -1,5 +1,10 @@
 # Test dataset
 
+> [!NOTE]
+> These are midterm notes.
+> The 50,000 comments described here as pending were added before the final runs: 49,999 approved and 1 pending, 4 to 6 on every post.
+> For the final setup, see the [main README](../README.md).
+
 Current verified state: 10,000 published posts, consisting of the original Hello world post plus 9,999 generated posts. Each generated post has the same 20 HTML paragraphs from `native/seed/test-post-content.html`. Generation took approximately 11 minutes on this setup. Dates and IDs are assigned by WordPress; recreating posts is not a byte-identical restoration.
 
 The original SQL inspection showed one published page, one draft page, one auto-draft post, one published navigation entry, and one comment. Those counts have not been rechecked after seeding. No command in this package generates comments. The proposed 50,000-comment workload remains pending. Do not claim that target has been reached.
