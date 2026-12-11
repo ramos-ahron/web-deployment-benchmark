@@ -57,7 +57,7 @@ As with the above, Morabito et al.~\cite{morabito} also observed that containers
 Again, these studies largely compare different separation mechanisms using artificial test cases.
 Here, however, we ask -- for a VM which is already virtualised -- what additional overheads does adding Docker and then dividing a container into two parts incur for a real web application?
 
-We use k6~\cite{k6} to produce workloads and use Docker to constrain CPU and RAM usage within containers~\cite{docker}.
+We use k6 to produce workloads and use Docker to constrain CPU and RAM usage within containers.
 
 \section{System and Deployments}
 \subsection{Testbed}
@@ -378,8 +378,6 @@ The accompanying README records dependencies and remaining verification items; n
 \bibitem{soltesz} S. Soltesz, H. P\"otzl, M. E. Fiuczynski, A. Bavier, and L. Peterson, ``Container-based operating system virtualization: a scalable, high-performance alternative to hypervisors,'' in \emph{Proc. EuroSys}, 2007, pp. 275--287, doi: 10.1145/1272996.1273025.
 \bibitem{felter} W. Felter, A. Ferreira, R. Rajamony, and J. Rubio, ``An updated performance comparison of virtual machines and Linux containers,'' in \emph{Proc. IEEE ISPASS}, 2015, pp. 171--172, doi: 10.1109/ISPASS.2015.7095802.
 \bibitem{morabito} R. Morabito, J. Kj\"allman, and M. Komu, ``Hypervisors vs. lightweight virtualization: a performance comparison,'' in \emph{Proc. IEEE IC2E}, 2015, pp. 386--393, doi: 10.1109/IC2E.2015.74.
-\bibitem{k6} Grafana Labs, ``Grafana k6 documentation.'' [Online]. Available: \url{https://grafana.com/docs/k6/latest/}
-\bibitem{docker} Docker Inc., ``Resource constraints.'' [Online]. Available: \url{https://docs.docker.com/engine/containers/resource_constraints/}
 \end{thebibliography}
 
 \end{document}
