@@ -72,6 +72,9 @@ Three multi-container runs between 06:09 and 06:34 UTC on December 8 were slower
 
 The load balancer log showed no errors and an even split of requests, but one replica was at times much slower than the other.
 Neither container restarted or was killed for running out of memory.
+Web VM CPU was also much higher in two of these runs than in the other repetitions at the same load: 77% against 32 to 33% at 10 users, and 89% against 45 to 47% at 15 users.
+At 50 users the web VM CPU was near 100% in all three repetitions, so it does not separate the slow run.
+Database VM CPU in the two lighter runs was in line with the other repetitions.
 We have not established the cause, so we kept these runs and did not replace them.
 
 Other limitations:
@@ -84,4 +87,15 @@ Other limitations:
 
 ### Results
 
-[Aaron's figures and analysis go here.]
+All three deployments kept p95 response time under 1 s, with no failed requests, in every run up to 25 users.
+No run at 50 users met that target, and mean web VM CPU there was close to 100%.
+
+| Mean of 3 repetitions | Native | Docker | Multi-container |
+|---|---|---|---|
+| p95 at 25 users | 474 ms | 669 ms | 737 ms |
+| p95 at 50 users | 2343 ms | 3109 ms | 6953 ms |
+| Requests per second at 50 users | 15.4 | 13.4 | 10.9 |
+
+The multi-container means at 50 users are strongly affected by the slow first repetition (p95 12447 ms, against 3931 and 4480 ms).
+
+[Aaron's figures and full analysis go here.]
