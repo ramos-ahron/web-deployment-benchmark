@@ -49,13 +49,13 @@ The main finding is that native deployment had lower latency and CPU demand in t
 This addresses the practical choice of how to package a web tier on an existing VM, rather than whether containers can replace a hypervisor.
 
 \section{Background and Related Work}
-Processes are separated using containerisation -- with all sharing the same OS kernel -- whilst a hypervisor executes a distinct guest kernel for each virtual machine.
+Containerisation separates processes that all share the same OS kernel, whilst a hypervisor executes a distinct guest kernel for each virtual machine.
 Soltesz et al.~\cite{soltesz} demonstrated that container-based separation can achieve much better performance than a hypervisor for server applications.
 Further, Felter et al.~\cite{felter} compared Docker, KVM and direct execution and found that containers (again) outperformed or matched virtual machines in nearly all scenarios.
 Both require optimisation for handling I/O-intensive tasks.
 As with the above, Morabito et al.~\cite{morabito} also observed that containers typically outperformed hypervisor approaches.
 Again, these studies largely compare different separation mechanisms using artificial test cases.
-Here, however, we ask -- for a VM which is already virtualised -- what additional overheads does adding Docker and then dividing a container into two parts incur for a real web application?
+Here, however, we ask what additional overheads adding Docker, and then dividing a container into two parts, incurs for a real web application on a VM which is already virtualised.
 
 We use k6 to produce workloads and use Docker to constrain CPU and RAM usage within containers.
 
@@ -120,15 +120,15 @@ Whilst Docker was set up to limit swap space usage, this was not actually applie
 \section{Methodology}
 \subsection{Workload}
 Virtual users repeatedly open the home page and then three randomly selected posts (from a predefined set of 25) from across the data. A random wait of 1 to 3 seconds follows each request.
-Only the HTML is retrieved by k6. A static number of virtual users are used -- hence the request rate depends on both the response and think times.
-Ideally, for every three post requests there should be one request for the home page -- measurement-window boundaries can cause minor deviations from this.
-Whilst accessing the 25 post IDs, five sections of the data are sampled -- rather than accessing all 10,000 posts equally.
-Again, we aim to heat up a browsing workload -- and do not assert that a cold cache scenario was tested.
+Only the HTML is retrieved by k6. A static number of virtual users is used, so the request rate depends on both the response and think times.
+Ideally, for every three post requests there should be one request for the home page, although measurement-window boundaries can cause minor deviations from this.
+Whilst accessing the 25 post IDs, five sections of the data are sampled, rather than accessing all 10,000 posts equally.
+Again, we aim to heat up a browsing workload and do not assert that a cold cache scenario was tested.
 
 Prior to starting to generate test data, the script locates the permalink for each post.
 If either the home page or any post does not return a 200 (correct) status along with the appropriate web page, the script stops.
 During testing, redirects are not followed.
-Separate statistics are recorded for both HTTP failures (network errors and 4xx or 5xx HTTP responses) and application related problems (such as receiving a different response to what was expected -- for example a redirect, or incorrect page).
+Separate statistics are recorded for both HTTP failures (network errors and 4xx or 5xx HTTP responses) and application related problems (such as receiving a different response to what was expected, for example a redirect or an incorrect page).
 
 \subsection{Procedure}
 Deployment and number of concurrent users (10, 15, 20, 25 and 50) were varied with three repetitions per combination, for 45 runs.
@@ -146,14 +146,14 @@ Details of the full experiment design can be found in \path{load-tests/run_matri
 A monitoring tool sampled CPU and RAM usage (once approximately every second) from the load generator, web server and database VMs.
 Docker monitored individual containers.
 Data was associated with the initial and final k6 marked data points (see below) according to time.
-For all monitored roles, sample numbers were at least 98\% of the nominal 300-second length of each run -- providing a check on sample density (rather than demonstrating perfect synchrony with k6).
+For all monitored roles, sample numbers were at least 98\% of the nominal 300-second length of each run, which provides a check on sample density (rather than demonstrating perfect synchrony with k6).
 The load-balancing VM was not monitored. CPU usage was calculated from \texttt{/proc/stat} (excluding idle and I/O-wait times) but including steal time (when a vCPU waits for the hypervisor).
 Hence this provides a measure of overall VM CPU usage (not just CPU used to execute applications).
 Memory usage was given by \texttt{MemTotal} minus \texttt{MemAvailable} (both values in MiB).
 
 We present k6-derived metrics including mean, median and p95/p99 request response times.
 Also provided are rates of successfully completed requests per second (again over the nominal 300-second period), together with error rates.
-As noted above, request response times include transmission, waiting and reception times -- they do not include think times nor browser processing times.
+As noted above, request response times include transmission, waiting and reception times, but they do not include think times or browser processing times.
 Requests are identified using tags associated with when they were initiated. A chosen request may complete after the end of the collection period.
 Success rate (requests/sec) is given by $(N-N_{\mathrm{HTTPfail}}-N_{\mathrm{appfail}})/300$, where $N$ is the total number of requests with collection tags.
 As proposed, a run is considered sustainable provided that p95 request response times are less than 1 second and error rates are less than 1\%.
@@ -184,7 +184,7 @@ All runs (from 10 to 25 users) were sustainable and none at 50 users was.
 Hence 25 users represents the highest load successfully tested for all three deployments.
 The precise value within the range of untested loads (between 25 and 50 users) was not measured.
 No HTTP and/or application checks failed during any of the tests.
-For the median of the three test runs, native p95 response time was 481~ms at 25 users -- compared to 670~ms for Docker and 712~ms for multi.
+For the median of the three test runs, native p95 response time was 481~ms at 25 users, compared to 670~ms for Docker and 712~ms for multi.
 At 50 users the corresponding values were 2431, 3180 and 4480~ms respectively.
 Large mean and confidence interval values for multi at 50 users result from one disturbed run (Section~\ref{sec:disturbed}).
 
@@ -215,7 +215,7 @@ At 50 users it falls well short of twice that: native reaches 15.4 requests per 
 
 \subsection{Resource use}
 Resource use is summarised in Table~\ref{tab:res} and Figures~\ref{fig:cpu} and~\ref{fig:mem}.
-The web VM consistently uses up to about 99\% of its CPU at 50 users -- whilst database and load generation VMs remain below 7\% and below 6\% respectively (average values).
+The web VM consistently uses up to about 99\% of its CPU at 50 users, whilst the database and load generation VMs remain below 7\% and below 6\% respectively (average values).
 Memory was not limiting.
 At most 1.1~GiB of the roughly 3.9~GiB available was used by the web VM.
 No container exceeded about 610~MiB of its allocated memory.
@@ -246,7 +246,7 @@ Two containers required roughly 200~MiB more memory than one.
 
 \subsection{CPU time per request}
 Below saturation we estimated per request CPU demand for the entire web VM as $D=2(U/100)/X$, where $U$ is mean percentage of CPU used by the web VM, 2 represents the number of virtual CPUs and $X$ is requests/s.
-Again, this measure incorporates background processes and steal time -- and shows little variation with load (see Table~\ref{tab:cputime}).
+Again, this measure incorporates background processes and steal time, and shows little variation with load (see Table~\ref{tab:cputime}).
 Docker consumed 16\% and multi 19\% more CPU than native.
 Ranges for both native and containerised versions of the system do not overlap.
 
@@ -317,22 +317,22 @@ We did not isolate the source of the extra CPU time.
 Port publishing sends traffic through Docker's network address translation, which Felter et al.~\cite{felter} identified as a source of overhead; host networking would be one way to test this.
 
 \subsection{Resource usage}
-Containers consumed more CPU (for equivalent work) and marginally more memory. Memory usage remained well within set limits -- so there is no indication that memory capacity was under pressure. A post-run examination did not show whether or not swapping occurred during runs. Start-up times were not recorded.
+Containers consumed more CPU (for equivalent work) and marginally more memory. Memory usage remained well within set limits, so there is no indication that memory capacity was under pressure. A post-run examination did not show whether or not swapping occurred during runs. Start-up times were not recorded.
 
 \subsection{Single vs. dual containers}
 Putting two copies on a single VM does not add extra hardware.
-As noted above, memory usage was increased by this approach -- and neither latency nor throughput improved.
-Furthermore each container is restricted to just one CPU -- so cannot utilise any CPU capacity left free by the other container -- possibly contributing to (part of) the increased latency noted.
+As noted above, memory usage was increased by this approach, and neither latency nor throughput improved.
+Furthermore, each container is restricted to just one CPU and so cannot utilise any CPU capacity left free by the other container, which may have contributed to part of the increased latency noted.
 We did not investigate this possibility.
 
-Where possible, replicas are expected to provide assistance (by being located on extra hardware -- something which we were unable to investigate). Thus these findings do not inform us regarding any advantages provided by horizontally scaling containers.
+Where possible, replicas are expected to provide assistance (by being located on extra hardware, which we were unable to investigate). Thus these findings do not inform us regarding any advantages provided by horizontally scaling containers.
 
 \section{Threats to Validity}
 \textbf{Runs.} Deployments were measured in separate consecutive blocks. Differences between runs are mixed up with variation across the common cloud environment.
 \textbf{Interference.} Three runs overlapped with periods of (unexpected) high CPU utilisation on the web VM. Smaller instances of interference may also have occurred.
-\textbf{Number of runs.} Only three repetitions per combination were performed -- leading to wide confidence intervals. Checks of underlying test assumptions were limited. At least ten repetitions had been intended.
+\textbf{Number of runs.} Only three repetitions per combination were performed, leading to wide confidence intervals. Checks of underlying test assumptions were limited. At least ten repetitions had been intended.
 \textbf{Different restrictions.} Whilst native Apache can utilise an entire VM, the single container can use both CPUs, whilst each replicated container is restricted to one CPU. Each replicated container had its own instance of Apache (with individual Apache worker limits). Hence the multi-container run could accept more simultaneous requests.
-\textbf{Usage.} Users simply viewed (non-write) HTML pages for 25 items -- there were no static documents, search facilities or login functionality. This promotes use of a cache.
+\textbf{Usage.} Users simply viewed (non-write) HTML pages for 25 items, and there were no static documents, search facilities or login functionality. This promotes use of a cache.
 \textbf{Context.} Only one web VM size and one cloud were tested. Older software (Ubuntu 18.04, PHP 7.2) was also used.
 \textbf{Timing.} VM timings were not independently confirmed as being aligned. Neither was the load balancer monitored. Sampling using \texttt{docker stats} was less frequent than sampling of VM timings.
 
@@ -348,7 +348,7 @@ The pilot requested posts through a redirecting URL, so each post view counted a
 For these reasons the pilot numbers should not be compared with the final ones.
 
 \section{Conclusions and Future Work}
-For a read-heavy WordPress website hosted on a 2-vCPU VM, native deployments delivered the best performance (lowest response times) and most efficient CPU use per request. A single Docker container used around 16\% more CPU per request and showed increased p95 latency -- but still managed to maintain the same tested sustainable load levels.
+For a read-heavy WordPress website hosted on a 2-vCPU VM, native deployments delivered the best performance (lowest response times) and most efficient CPU use per request. A single Docker container used around 16\% more CPU per request and showed increased p95 latency, but still managed to maintain the same tested sustainable load levels.
 Further division of this container also did not provide any benefit.
 Across all deployments it was always the web VM CPU (rather than database and load generator) which restricted system performance.
 
@@ -366,6 +366,12 @@ Finally, multiple web VMs should be used in a vertical versus horizontal scaling
 \item \textbf{Aaron Montesines:} wrote the monitoring and analysis scripts; configured the load balancer for the replicas and checked its logs; ran the analysis.
 \item \textbf{Adrian Co:} built the Docker image; deployed the single and two-container setups on the web VM; web and container monitoring.
 \end{itemize}
+
+\section*{AI Usage Disclosure}
+ChatGPT and Claude were used as assistants to draft parts of the code, the documentation, the report text and the initial versions of the diagrams.
+The group directed this work, edited and integrated the final code, and selected and revised the diagrams included in the report.
+The group ran all experiments and checked every reported number against the experiment outputs.
+All AI-assisted material was reviewed and approved by the group.
 
 \section*{Reproducibility}
 The 45 per-run observations are in \path{data/runs.csv}. The extracted CPU series is in \path{data/interference.csv}.
